@@ -9,7 +9,7 @@ from fastapi import FastAPI
 from contextlib import asynccontextmanager
 
 from robot.connection import RobotConnection
-from api.routes import router as palletizer_router
+from api.routes import router as palletizer_router, initialize_palletizer
 
 
 # Global robot connection instance
@@ -24,6 +24,9 @@ async def lifespan(app: FastAPI):
     # Startup: Initialize robot connection (will auto-reconnect later if needed)
     robot_connection = RobotConnection()
     connected = robot_connection.connect()
+    
+    # Initialize palletizer subsystem
+    initialize_palletizer(robot_connection)
     
     if connected:
         print("✓ Robot connection established")

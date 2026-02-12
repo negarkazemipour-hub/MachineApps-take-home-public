@@ -11,10 +11,17 @@ from pydantic import BaseModel, Field
 from typing import Optional
 import numpy as np
 
-# Import palletizer components
-from palletizer import PalletizerStateMachine
-from robot.motion import MotionController
-from transforms.coordinate import camera_to_robot
+# Import palletizer components using absolute package imports.
+try:
+    from ..palletizer.state_machine import PalletizerStateMachine
+    from ..palletizer.grid import calculate_place_positions
+    from ..robot.motion import MotionController
+    from ..transforms.coordinate import camera_to_robot
+except Exception:
+    from palletizer.state_machine import PalletizerStateMachine
+    from palletizer.grid import calculate_place_positions
+    from robot.motion import MotionController
+    from transforms.coordinate import camera_to_robot
 
 router = APIRouter()
 

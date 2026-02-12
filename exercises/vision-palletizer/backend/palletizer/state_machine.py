@@ -13,11 +13,15 @@ from state_machine.core import StateMachine, BaseTriggers
 from state_machine.defs import StateGroup, State, Trigger
 from state_machine.decorators import on_enter_state, on_state_change
 
-# Import for coordinate transformation: camera frame to robot frame
 import numpy as np
-from transforms.coordinate import camera_to_robot
-# Import for calculating pallet grid positions
-from palletizer.grid import calculate_place_positions
+try:
+    from ..transforms.coordinate import camera_to_robot
+except Exception:
+    from transforms.coordinate import camera_to_robot
+try:
+    from .grid import calculate_place_positions
+except Exception:
+    from palletizer.grid import calculate_place_positions
 
 
 class PalletizerState(Enum):

@@ -1,6 +1,6 @@
 """Tests for PalletizerStateMachine. Run with: pytest tests/test_state_machine.py -v"""
 
-from palletizer.state_machine import (
+from backend.palletizer.state_machine import (
     PalletizerState,
     PalletizerContext,
     States,
